@@ -1,5 +1,9 @@
 import type { ReactNode } from "react";
-import { faGasPump, faUserSlash } from "@fortawesome/free-solid-svg-icons";
+import {
+  faGasPump,
+  faOilCan,
+  faUserSlash,
+} from "@fortawesome/free-solid-svg-icons";
 import { useLang } from "../lib/lang";
 import { useAppSelector } from "../store/hud";
 import { DANGER, IconCircle } from "./parts";
@@ -162,6 +166,20 @@ export function Speedometer() {
         >
           <IconCircle
             icon={faUserSlash}
+            color={DANGER}
+            className="size-[3vh] bg-tgi-dark"
+          />
+        </span>
+      )}
+      {/* A badly damaged engine: the check-engine light, mirrored on the left column. */}
+      {vehicle.engine && (
+        <span
+          className="absolute top-0 left-[1.5vh]"
+          aria-label={t("UI_ENGINE")}
+          title={t("UI_ENGINE")}
+        >
+          <IconCircle
+            icon={faOilCan}
             color={DANGER}
             className="size-[3vh] bg-tgi-dark"
           />

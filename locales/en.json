@@ -71,5 +71,8 @@
   "HUD_P_VOICE": "Voice",
   "HUD_P_IDENTITY": "Name and job",
   "HUD_P_KEYHINTS": "Key hints",
-  "COMMAND_HUD": "HUD settings"
+  "COMMAND_HUD": "HUD settings",
+  "UI_OXYGEN": "Oxygen",
+  "UI_STAMINA": "Stamina",
+  "UI_ENGINE": "Engine damaged"
 }

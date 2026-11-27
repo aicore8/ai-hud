@@ -59,6 +59,10 @@ export function addStress(amount: number): void {
 export class Watchers {
   private health = -1;
   private armour = -1;
+  private oxygen = -1;
+  private stamina = -1;
+  /** Seconds of breath when full (10 by default; more with lung capacity), measured above water. */
+  private breathMax = 10;
   private street = "";
   private talking = false;
   private radio = false;
@@ -100,10 +104,27 @@ export class Watchers {
       ),
     );
     const armour = GetPedArmour(ped);
-    if (health === this.health && armour === this.armour) return;
+    // Breath and stamina (kora / whip HUDs): the game's own counters, shown only while not full.
+    const breath = GetPlayerUnderwaterTimeRemaining(cache.playerId);
+    let oxygen = 100;
+    if (IsPedSwimmingUnderWater(ped))
+      oxygen = Math.max(0, Math.round((breath / this.breathMax) * 100));
+    else this.breathMax = Math.max(10, breath);
+    const stamina = Math.round(
+      100 - GetPlayerSprintStaminaRemaining(cache.playerId),
+    );
+    if (
+      health === this.health &&
+      armour === this.armour &&
+      oxygen === this.oxygen &&
+      stamina === this.stamina
+    )
+      return;
     this.health = health;
     this.armour = armour;
-    send({ action: "vitals", data: { health, armour } });
+    this.oxygen = oxygen;
+    this.stamina = stamina;
+    send({ action: "vitals", data: { health, armour, oxygen, stamina } });
   }
 
   private location(): void {
@@ -159,8 +180,9 @@ export class Watchers {
       gear: GetVehicleCurrentGear(vehicle),
       rpm: Math.round(GetVehicleCurrentRpm(vehicle) * 100) / 100,
       belt,
+      engine: GetVehicleEngineHealth(vehicle) < 400,
     };
-    const key = `${info.speed}|${info.fuel}|${info.gear}|${info.rpm}|${belt}`;
+    const key = `${info.speed}|${info.fuel}|${info.gear}|${info.rpm}|${belt}|${info.engine}`;
     if (key === this.lastVehicle) return;
     this.lastVehicle = key;
     send({ action: "vehicle", data: info });

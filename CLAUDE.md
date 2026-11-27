@@ -17,6 +17,8 @@ The HUD (lumihud-style status pills, money, speedometer, street, voice) and the 
 - Weapon box (top right under the money, `client/weapon.ts`): while a weapon is held, the label and picture come from lib `inventory.currentWeapon()` (ai-core's inventory layer, whatever inventory runs), read on each weapon change; the rounds from natives every 250 ms, sent only on change; no clip = label only.
 - Key hint texts are the keybinds' short `hintLabel` (one or two words); the long description stays for GTA's key settings.
 - Speedometer copies lumihud's Type1 car gauge: the drop shadow sits only on the arcs and the digits, the belt and fuel icons share the right column (top and bottom).
+- Oxygen and stamina (`client/watchers.ts` vitals, every 250 ms, sent only on change): oxygen = `GetPlayerUnderwaterTimeRemaining` against the full breath measured above water (at least 10 s), shown only while swimming under water and below 100; stamina = 100 - `GetPlayerSprintStaminaRemaining` (the native counts what is used), shown only below 100. Engine light in the speedometer (top left): engine health under 400 (whip_core's line).
+- QB stress events: `hud:server:GainStress` / `hud:server:RelieveStress` (qb-hud's net events that QB scripts send from the client) go to lib `stress` only while ai-hud is ai-core's stress HUD (`stress.provider()`); amount capped at 100, 5 a second.
 - Voice: pma-voice range from its player state `proximity.index` (lib `PlayerState` mirror) at start, then its `setTalkingMode` / `radioActive` events; the NUI gets a voice message only when talking, range or radio changed.
 
 ## Contracts

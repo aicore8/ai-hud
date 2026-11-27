@@ -54,7 +54,7 @@ const initialState: HudState = {
   },
   visible: false,
   needs: { hunger: 100, thirst: 100, stress: 0 },
-  vitals: { health: 100, armour: 0 },
+  vitals: { health: 100, armour: 0, oxygen: 100, stamina: 100 },
   money: {},
   vehicle: null,
   street: { street: "", zone: "" },

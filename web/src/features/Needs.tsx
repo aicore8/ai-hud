@@ -4,6 +4,8 @@ import {
   faDrumstickBite,
   faDroplet,
   faHeart,
+  faLungs,
+  faPersonRunning,
   faShieldHalved,
   type IconDefinition,
 } from "@fortawesome/free-solid-svg-icons";
@@ -18,6 +20,8 @@ const COLOR = {
   hunger: "#ffa754",
   thirst: "#5ef0e6",
   stress: "#b46cff",
+  oxygen: "#7cc7ff",
+  stamina: "#ffe066",
 };
 
 /** Status with a horizontal bar (health, armour): icon circle + pill with a thin bar and the value. */
@@ -115,6 +119,22 @@ export function Needs() {
         color={COLOR.thirst}
         label={t("UI_THIRST")}
       />
+      {vitals.oxygen < 100 && (
+        <SmallStatus
+          icon={faLungs}
+          value={vitals.oxygen}
+          color={COLOR.oxygen}
+          label={t("UI_OXYGEN")}
+        />
+      )}
+      {vitals.stamina < 100 && (
+        <SmallStatus
+          icon={faPersonRunning}
+          value={vitals.stamina}
+          color={COLOR.stamina}
+          label={t("UI_STAMINA")}
+        />
+      )}
       {needs.stress > 5 && (
         <SmallStatus
           icon={faBrain}

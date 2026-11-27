@@ -135,6 +135,10 @@ export function readJob(raw: unknown): JobView | null {
 export interface Vitals {
   health: number;
   armour: number;
+  /** Breath left under water, 0-100 (100 above water). */
+  oxygen: number;
+  /** Sprint stamina left, 0-100. */
+  stamina: number;
 }
 
 export interface VehicleInfo {
@@ -144,6 +148,8 @@ export interface VehicleInfo {
   rpm: number;
   /** The local `seatbelt` state; null without a seatbelt resource or in vehicles without a belt. */
   belt: boolean | null;
+  /** The engine is badly damaged (health under 400, whip_core's line). */
+  engine: boolean;
 }
 
 /** Client -> NUI messages; each carries only what changed. */
