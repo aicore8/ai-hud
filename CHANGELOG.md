@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.1](https://github.com/aicore8/ai-hud/compare/v0.4.0...v0.4.1) (2026-12-22)
+
+
+### Performance
+
+* **ui:** ship the variable Inter and Unbounded fonts, 11 font files instead of 64 ([6b5af70](https://github.com/aicore8/ai-hud/commit/6b5af70a9e43386b198e2e4acf309b5376288bcf))
+
+
+### Documentation
+
+* **rules:** match the note to the current code ([c024c12](https://github.com/aicore8/ai-hud/commit/c024c121814845cd92451fb8d5fd78b24df23c52))
+
 ## [0.4.0](https://github.com/aicore8/ai-hud/compare/v0.3.2...v0.4.0) (2026-11-28)
 
 
